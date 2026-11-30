@@ -1,6 +1,6 @@
 "use client";
 
-import { useTheme } from "next-themes";
+import { useTheme } from "@/components/ThemeProvider";
 import dynamic from "next/dynamic";
 import { useSyncExternalStore } from "react";
 import { SupportedLanguage, SUPPORTED_LANGUAGES } from "@/lib/samples";

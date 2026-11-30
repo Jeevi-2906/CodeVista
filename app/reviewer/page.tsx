@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -23,6 +23,8 @@ import {
   ChevronDown,
 } from "lucide-react";
 
+const emptySubscribe = () => () => {};
+
 export default function ReviewerPage() {
   const [language, setLanguage] = useState<SupportedLanguage>("python");
   const [code, setCode] = useState<string>(SAMPLE_CODES.python.code);
@@ -31,9 +33,18 @@ export default function ReviewerPage() {
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [historyOpen, setHistoryOpen] = useState<boolean>(false);
-  const [historyCount, setHistoryCount] = useState<number>(() => getHistory().length);
+  const [historyCount, setHistoryCount] = useState<number>(0);
+  const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
   const [samplesDropdownOpen, setSamplesDropdownOpen] = useState<boolean>(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  // Sync client-only history count safely after mount
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setHistoryCount(getHistory().length);
+    }, 0);
+    return () => clearTimeout(timer);
+  }, []);
 
   // Abort controller for cancellation if needed
   const abortControllerRef = useRef<AbortController | null>(null);
@@ -206,7 +217,7 @@ export default function ReviewerPage() {
             >
               <History className="w-3.5 h-3.5 text-indigo-500" />
               <span>History</span>
-              {historyCount > 0 && (
+              {mounted && historyCount > 0 && (
                 <span className="ml-1 px-1.5 py-0.2 rounded-full text-[10px] bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 font-bold border border-indigo-200 dark:border-indigo-800">
                   {historyCount}
                 </span>
