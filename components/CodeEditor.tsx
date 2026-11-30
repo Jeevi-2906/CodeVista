@@ -36,7 +36,7 @@ export function CodeEditor({ code, onChange, language, disabled }: CodeEditorPro
   const editorTheme = mounted && resolvedTheme === "light" ? "light" : "vs-dark";
 
   return (
-    <div className="relative w-full h-full flex flex-col min-h-[360px] sm:min-h-[460px] bg-slate-950 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 focus-within:border-indigo-500/80 transition-colors shadow-inner">
+    <div className="relative w-full h-full flex flex-col min-h-[360px] sm:min-h-[460px] bg-white dark:bg-slate-950 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 focus-within:border-indigo-500/80 transition-colors shadow-inner">
       <div className="flex-1 w-full min-h-[340px]">
         {mounted ? (
           <MonacoEditor

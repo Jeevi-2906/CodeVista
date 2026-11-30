@@ -38,6 +38,7 @@ STRUCTURE REQUIRED IN YOUR REVIEW:
 
 ## 7. Improved Code
 - A complete, clean, refactored version of the code implementing your recommendations.
+- Keep the code clean, idiomatic, and production-ready: do NOT add excessive comments inside the code block itself; keep code comments to an absolute minimum and explain modifications in bullet points below.
 - Enclose the code in a markdown block with the language identifier (e.g., \`\`\`python).
 - Follow up with bullet points explaining the key modifications made.
 `;
