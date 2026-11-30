@@ -344,7 +344,7 @@ export default function ReviewerPage() {
               <button
                 type="button"
                 onClick={handleReviewCode}
-                disabled={isStreaming || isLoading || !code.trim() || isOverLimit}
+                disabled={isStreaming || isLoading}
                 className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-xl text-white bg-gradient-to-r from-indigo-600 via-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 shadow-md shadow-indigo-600/30 hover:shadow-indigo-600/40 active:scale-[0.98] transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
               >
                 <Sparkles className="w-4 h-4" />
