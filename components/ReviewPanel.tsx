@@ -133,7 +133,7 @@ export function ReviewPanel({
 
   if (!reviewText && !isStreaming) {
     return (
-      <div className="w-full h-full min-h-[460px] flex flex-col items-center justify-center text-center p-8 border border-dashed border-slate-200 dark:border-slate-800 rounded-2xl bg-white/40 dark:bg-slate-900/30">
+      <div className="w-full h-full min-h-[420px] flex flex-col items-center justify-center text-center p-8 border border-dashed border-slate-200 dark:border-slate-800 rounded-2xl bg-white/40 dark:bg-slate-900/30">
         <div className="w-16 h-16 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/60 dark:border-indigo-800/60 flex items-center justify-center text-indigo-600 dark:text-indigo-400 mb-4 shadow-xs">
           <Sparkles className="w-8 h-8" />
         </div>
@@ -152,7 +152,7 @@ export function ReviewPanel({
   }
 
   return (
-    <div className="w-full h-full flex flex-col bg-white dark:bg-slate-900/80 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden">
+    <div className="w-full h-full min-h-0 flex flex-col bg-white dark:bg-slate-900/80 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden">
       {/* Top action toolbar */}
       <div className="p-3.5 sm:px-5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900 flex flex-wrap items-center justify-between gap-2.5">
         <div className="flex items-center gap-2">
@@ -226,7 +226,7 @@ export function ReviewPanel({
       </div>
 
       {/* Structured Review Content */}
-      <div className="flex-1 p-5 sm:p-7 overflow-y-auto space-y-6 text-sm leading-relaxed text-slate-800 dark:text-slate-200">
+      <div className="flex-1 min-h-0 p-5 sm:p-7 overflow-y-auto space-y-6 text-sm leading-relaxed text-slate-800 dark:text-slate-200">
         <ReactMarkdown
           remarkPlugins={[remarkGfm]}
           components={{

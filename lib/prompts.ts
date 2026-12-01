@@ -37,14 +37,15 @@ STRUCTURE REQUIRED IN YOUR REVIEW:
 - Concrete, actionable engineering recommendations and best practices.
 
 ## 7. Improved Code
-- A complete, clean, refactored version of the code implementing your recommendations.
-- Keep the code clean, idiomatic, and production-ready: do NOT add excessive comments inside the code block itself; keep code comments to an absolute minimum and explain modifications in bullet points below.
-- Enclose the code in a markdown block with the language identifier (e.g., \`\`\`python).
-- Follow up with bullet points explaining the key modifications made.
+- Provide ONLY the clean, corrected, and refactored code inside a single fenced markdown code block with the language identifier (e.g., \`\`\`python).
+- MANDATORY RULE: Do NOT write ANY comments (\`//\`, \`/* */\`, \`#\`, \`--\`, \`<!-- -->\`) inside the improved code block. No explanatory comments, no TODO comments, and no commented-out example lines. Only pure, runnable code.
+- Put all explanations of the key modifications strictly in brief bullet points *below* the code block.
 `;
 
 export function buildReviewPrompt(code: string, language: string): string {
   return `Please review the following ${language.toUpperCase()} source code in detail according to your 7-step review framework.
+
+Important: In section "## 7. Improved Code", provide ONLY clean code inside the code block with ZERO comments (no //, #, or /* */ comments explaining the changes). Place all explanations in the bullet points below the code block.
 
 Selected Programming Language: ${language}
 

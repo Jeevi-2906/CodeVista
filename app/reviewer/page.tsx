@@ -241,9 +241,9 @@ export default function ReviewerPage() {
         )}
 
         {/* 2-Column Split Workspace */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
           {/* ================= LEFT PANEL: Code Input ================= */}
-          <div className="flex flex-col bg-white dark:bg-slate-900/70 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs p-4 sm:p-5 space-y-4">
+          <div className="flex flex-col h-[520px] lg:h-[640px] bg-white dark:bg-slate-900/70 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs p-4 sm:p-5 space-y-4">
             {/* Controls Bar */}
             <div className="flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-slate-100 dark:border-slate-800/80">
               <div className="flex items-center gap-2">
@@ -313,7 +313,7 @@ export default function ReviewerPage() {
             </div>
 
             {/* Monaco Code Editor */}
-            <div className="flex-1 min-h-[380px] flex flex-col">
+            <div className="flex-1 min-h-0 flex flex-col">
               <CodeEditor
                 code={code}
                 onChange={setCode}
@@ -354,7 +354,7 @@ export default function ReviewerPage() {
           </div>
 
           {/* ================= RIGHT PANEL: AI Review Results ================= */}
-          <div className="flex flex-col min-h-[460px]">
+          <div className="flex flex-col h-[520px] lg:h-[640px] min-h-0">
             {isLoading && !reviewText ? (
               <div className="h-full flex items-center justify-center bg-white dark:bg-slate-900/80 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs">
                 <LoadingState message="Analyzing source code with Gemini..." />
@@ -366,8 +366,14 @@ export default function ReviewerPage() {
                 language={language}
                 onRegenerate={handleReviewCode}
                 onReset={() => {
+                  if (abortControllerRef.current) {
+                    abortControllerRef.current.abort();
+                  }
                   setReviewText("");
                   setErrorMessage(null);
+                  setIsLoading(false);
+                  setIsStreaming(false);
+                  window.scrollTo({ top: 0, behavior: "smooth" });
                 }}
               />
             )}
