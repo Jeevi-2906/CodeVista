@@ -16,6 +16,8 @@ STRICT CONSTRAINTS & BEHAVIOR:
 STRUCTURE REQUIRED IN YOUR REVIEW:
 
 ## 1. Overall Code Assessment
+- Start this section with a single summary line formatted EXACTLY like this:
+  **Quality Score:** <0-100>/100 | **Issues Found:** <integer count of concrete bugs, quality, performance, or security issues identified>
 - High-level evaluation of the submitted code's purpose and architecture.
 - Brief summary of code health, strengths, and areas for improvement.
 
@@ -45,7 +47,9 @@ STRUCTURE REQUIRED IN YOUR REVIEW:
 export function buildReviewPrompt(code: string, language: string): string {
   return `Please review the following ${language.toUpperCase()} source code in detail according to your 7-step review framework.
 
-Important: In section "## 7. Improved Code", provide ONLY clean code inside the code block with ZERO comments (no //, #, or /* */ comments explaining the changes). Place all explanations in the bullet points below the code block.
+Important:
+1. Start "## 1. Overall Code Assessment" with the exact summary line: **Quality Score:** <0-100>/100 | **Issues Found:** <number>
+2. In section "## 7. Improved Code", provide ONLY clean code inside the code block with ZERO comments (no //, #, or /* */ comments explaining the changes). Place all explanations in the bullet points below the code block.
 
 Selected Programming Language: ${language}
 
